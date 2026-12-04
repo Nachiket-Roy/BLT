@@ -303,6 +303,8 @@ async def _job_stats(db: Any, user_id: Optional[int]) -> Any:
         open_jobs = await Job.objects(db).filter(created_by_user_id=user_id, status="open").count()
         closed = await Job.objects(db).filter(created_by_user_id=user_id, status="closed").count()
     else:
+        # Anonymous /v2/jobs/stats only exposes currently open, non-expired public jobs,
+        # so closed_jobs is always 0 and total_jobs == active_jobs == open_jobs.
         now = _utc_now()
         open_jobs = (
             await Job.objects(db)
