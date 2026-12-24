@@ -63,11 +63,11 @@ enum Commands {
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Load .env fallback values before parsing CLI args so env-backed flags pick them up
+    let _ = dotenvy::dotenv();
+
     // Parse arguments
     let cli = Cli::parse();
-
-    // Load .env fallback values if not specified
-    let _ = dotenvy::dotenv();
 
     if let Some(Commands::Netguardian(ref net_args)) = cli.command {
         if let Err(e) = netguardian::run(net_args).await {

@@ -22,13 +22,20 @@ pub struct NetguardianArgs {
     #[arg(
         long,
         env = "NG_ORG_TOKEN",
+        hide_env_values = true,
         default_value = "triage-token",
         global = true
     )]
     pub org_token: String,
 
     /// Sender HMAC secret hex key for signing findings
-    #[arg(long, default_value = "736563726574", global = true)]
+    #[arg(
+        long,
+        env = "NG_SECRET_HEX",
+        hide_env_values = true,
+        default_value = "736563726574",
+        global = true
+    )]
     pub secret_hex: String,
 
     /// Organization identifier
@@ -58,9 +65,7 @@ pub async fn run(args: &NetguardianArgs) -> Result<(), Box<dyn std::error::Error
     match action {
         NetguardianAction::Claim => run_claim(args).await,
         NetguardianAction::RunNode => {
-            println!("NetGuardian node daemon runner will be wired in PR 4.");
-            println!("Executing single domain claim check...");
-            run_claim(args).await
+            Err("NetGuardian node daemon runner is not available yet (will be wired in PR 4).".into())
         }
     }
 }

@@ -78,3 +78,14 @@ cargo run
 cargo build --release
 ```
 The compiled executable binary will be generated under `./target/release/blt-cli` (or `/target/release/blt-cli.exe` on Windows).
+
+## NetGuardian
+
+Claim a domain job from a NetGuardian worker queue:
+
+```bash
+NG_ORG_TOKEN=... NG_SECRET_HEX=... blt-cli netguardian claim --api-base http://localhost:8787 --org-id org-demo --sender-id rust-node-1
+```
+
+Both `NG_ORG_TOKEN` and `NG_SECRET_HEX` can also be placed in `.env`.
+
