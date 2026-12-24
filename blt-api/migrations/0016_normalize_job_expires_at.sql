@@ -3,5 +3,5 @@
 
 UPDATE jobs
 SET expires_at = strftime('%Y-%m-%d %H:%M:%S', expires_at)
-WHERE expires_at IS NOT NULL;
+WHERE expires_at IS NOT NULL AND julianday(expires_at) IS NOT NULL;
 

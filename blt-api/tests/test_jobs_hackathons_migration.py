@@ -114,7 +114,8 @@ def test_normalize_job_expires_at_migration():
         )
         VALUES (1, 'Test Job 1', 'Desc', '2026-11-01T10:00:00Z'),
                (1, 'Test Job 2', 'Desc', '2026-11-05 10:00:00'),
-               (1, 'Test Job 3', 'Desc', NULL)
+               (1, 'Test Job 3', 'Desc', NULL),
+               (1, 'Test Job 4', 'Desc', 'Dec 1 2026')
         """
     )
     conn.executescript(NORMALIZE_MIGRATION_SQL.read_text(encoding="utf-8"))
@@ -123,3 +124,4 @@ def test_normalize_job_expires_at_migration():
     assert rows[0][1] == "2026-11-01 10:00:00"
     assert rows[1][1] == "2026-11-05 10:00:00"
     assert rows[2][1] is None
+    assert rows[3][1] == "Dec 1 2026"
