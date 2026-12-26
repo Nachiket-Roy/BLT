@@ -15,7 +15,7 @@ pub struct NetguardianArgs {
     pub action: Option<NetguardianAction>,
 
     /// NetGuardian API base URL
-    #[arg(long, default_value = "http://localhost:8787")]
+    #[arg(long, default_value = "http://localhost:8787", global = true)]
     pub api_base: String,
 
     /// Organization Bearer authentication token
