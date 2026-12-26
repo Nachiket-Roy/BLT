@@ -233,13 +233,16 @@ async def _get_hackathon(db: Any, slug: str, user_id: Optional[int] = None) -> A
             data["registration_count"] = registration_count
             return json_response({"success": True, "data": data})
 
+    hackathon = None
     if slug.isdigit():
         hackathon = await Hackathon.objects(db).get(id=int(slug), is_published=1)
-        if not hackathon:
-            matches = await Hackathon.objects(db).filter(slug=slug, is_published=1).order_by("id").all()
-            hackathon = matches[0] if matches else None
-    else:
+    if not hackathon:
         matches = await Hackathon.objects(db).filter(slug=slug, is_published=1).order_by("id").all()
+        if len(matches) > 1:
+            return error_response(
+                "Multiple hackathons match this slug; use the hackathon ID instead",
+                status=409,
+            )
         hackathon = matches[0] if matches else None
 
     if not hackathon:
